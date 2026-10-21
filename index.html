@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Product design and build work by Muhammad Salar Khan: One for All SAT, BloodPk, Team Water (English and Urdu) and Clip Studio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Salar Khan, Portfolio">
+<meta property="og:description" content="Product design and build work by Muhammad Salar Khan: One for All SAT, BloodPk, Team Water (English and Urdu) and Clip Studio.">
+<meta property="og:url" content="https://dev-flowstate.github.io/portfolio/">
+<meta property="og:image" content="https://dev-flowstate.github.io/portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>Salar Khan Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Nastaliq+Urdu&display=swap">
+<style>
+/* Layout: one reading column; each project is a framed screenshot "exhibit" with hard offset shadows, the same chunky-border language the projects themselves use. */
+:root {
+  --paper: #F1F2EE;
+  --card: #FFFFFF;
+  --ink: #15171B;
+  --muted: #565B63;
+  --line: #CFD2CB;
+  --accent: #2B3BD9;
+  --mark: #FFD83D;
+  --mark-ink: #15171B;
+  --shadow: #15171B;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121418; --card: #1B1E24; --ink: #ECEDE9; --muted: #A3A8B0; --line: #30343C;
+    --accent: #95A0FF; --mark: #FFD83D; --mark-ink: #15171B; --shadow: #000000; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121418; --card: #1B1E24; --ink: #ECEDE9; --muted: #A3A8B0; --line: #30343C;
+  --accent: #95A0FF; --mark: #FFD83D; --mark-ink: #15171B; --shadow: #000000; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.label {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Top bar */
+.top { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.top .name { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+.top nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; }
+.top nav a { color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+.top nav a:hover { border-color: var(--ink); }
+
+/* Hero */
+.hero { padding-block: 48px 40px; display: grid; gap: 28px; }
+.hero h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 800; letter-spacing: -.03em; max-width: 15ch; }
+.hero h1 mark { background: var(--mark); color: var(--mark-ink); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hero .lede { font-size: 19px; color: var(--muted); max-width: 60ch; }
+
+.index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.index a {
+  display: grid; gap: 4px; padding: 16px; text-decoration: none; color: var(--ink);
+  background: var(--card); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.index a:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+.index b { font-family: var(--display); font-size: 19px; font-weight: 800; }
+.index span { font-size: 14px; color: var(--muted); line-height: 1.4; }
+
+/* Project */
+.project { padding-block: 72px 24px; border-top: 2px solid var(--ink); display: grid; gap: 28px; }
+.project-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: end; }
+.project-head h2 { font-size: clamp(34px, 5vw, 54px); font-weight: 800; letter-spacing: -.025em; }
+.project-head .sub { font-size: 19px; color: var(--muted); margin-top: 10px; max-width: 52ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; font-weight: 600; font-size: 15px;
+  text-decoration: none; color: var(--ink); background: var(--card); border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow); white-space: nowrap;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .btn.primary { color: #11131A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #11131A; } }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+
+.shot {
+  margin: 0; background: var(--card); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--shadow);
+  overflow: hidden; max-width: 100%;
+}
+.shot img { display: block; width: 100%; height: auto; }
+.shot .bar {
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 2px solid var(--ink);
+  font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--paper);
+}
+.shot .bar i { width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; display: inline-block; }
+.shot .bar span { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figcaption.cap { font-size: 14px; color: var(--muted); padding-top: 10px; }
+
+.notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px; }
+.notes h3 { font-size: 15px; font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px; }
+.notes ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.notes li { padding-left: 22px; position: relative; max-width: 62ch; }
+.notes li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 10px; background: var(--mark); border: 2px solid var(--ink); }
+.notes li b { font-weight: 600; }
+.stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.stack span { font-family: var(--mono); font-size: 12px; padding: 4px 8px; border: 1.5px solid var(--line); color: var(--muted); }
+
+.pair { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.duo figure, .pair figure { margin: 0; }
+.subhead { display: grid; gap: 6px; padding-top: 12px; }
+.subhead h3 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: -.015em; }
+.subhead p { color: var(--muted); max-width: 62ch; }
+.subhead .ur { font-family: "Noto Nastaliq Urdu", serif; font-size: .8em; font-weight: 400; color: var(--accent); margin-inline-start: 10px; }
+figcaption.cap b { color: var(--ink); font-weight: 600; }
+.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 28px; }
+.reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.reels .shot { box-shadow: 6px 6px 0 var(--shadow); }
+
+/* Closing */
+.fit { padding-block: 72px; border-top: 2px solid var(--ink); display: grid; gap: 28px; }
+.fit h2 { font-size: clamp(30px, 4.5vw, 46px); font-weight: 800; letter-spacing: -.02em; max-width: 20ch; }
+.fit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.fit-grid div { background: var(--card); border: 2px solid var(--ink); padding: 18px; display: grid; gap: 6px; align-content: start; }
+.fit-grid b { font-family: var(--display); font-size: 20px; font-weight: 800; line-height: 1.15; }
+.fit-grid p { font-size: 15px; color: var(--muted); }
+footer { padding-block: 28px 56px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 15px; color: var(--muted); }
+footer a { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-head, .notes, .pair, .duo, .fit-grid { grid-template-columns: minmax(0, 1fr); }
+  .links { justify-content: flex-start; }
+  .pair .phone { max-width: 300px; }
+}
+@media (max-width: 520px) {
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .shot { box-shadow: 5px 5px 0 var(--shadow); }
+  .reels { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .index a, .btn { transition: none; }
+  .index a:hover, .btn:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="name">Muhammad Salar Khan</div>
+    <nav aria-label="Projects">
+      <a href="#sat">One for All SAT</a>
+      <a href="#bloodpk">BloodPk</a>
+      <a href="#water">Team Water</a>
+      <a href="#clips">Clip Studio</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="label">Product design &amp; build · Pakistan</p>
+    <h1>I design products for people using something <mark>for the first time.</mark></h1>
+    <p class="lede">Students sitting their first SAT, families looking for a blood donor at 2 a.m., people in Faisalabad looking for clean drinking water. I design the screens and write the code, so what I draw is what ships. Here are four things I've built and put in front of real users.</p>
+    <div class="index">
+      <a href="#sat"><b>One for All SAT</b><span>Practice app for the digital SAT</span></a>
+      <a href="#bloodpk"><b>BloodPk</b><span>Blood donor matching</span></a>
+      <a href="#water"><b>Team Water</b><span>Filtration plant finder, English &amp; Urdu</span></a>
+      <a href="#clips"><b>Clip Studio</b><span>Long video in, Shorts out</span></a>
+    </div>
+  </section>
+
+  <!-- 1. SAT -->
+  <section class="project" id="sat">
+    <div class="project-head">
+      <div>
+        <p class="label">Web app · live · used daily by my students</p>
+        <h2>One for All SAT</h2>
+        <p class="sub">A free practice app for the digital SAT that feels like College Board's Bluebook, so test day feels familiar.</p>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://oneforallsat.com/" target="_blank" rel="noopener">Open oneforallsat.com ↗</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>oneforallsat.com</span></div>
+      <img src="img/sat-home.jpg" alt="One for All SAT home screen: a retro, chunky-bordered layout with the title, quick buttons for Notes, Dark mode, Resources and Leaderboard, and a What's New panel." width="1440" height="900" loading="lazy">
+    </figure>
+    <div class="subhead">
+      <h3>Same app, different worlds</h3>
+      <p>Students pick the theme they want to study in. Each one is the same layout with its own colours, and the choice is remembered.</p>
+    </div>
+    <div class="duo">
+      <figure>
+        <div class="shot"><img src="img/sat-dark.jpg" alt="One for All SAT in the Dark theme: dark slate panels with cream borders, a blue SAT highlight, coral and blue cards." width="1440" height="900" loading="lazy"></div>
+        <figcaption class="cap"><b>Dark.</b> For night studying, set before the page paints so it never flashes white.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="img/sat-minecraft.jpg" alt="One for All SAT in the Minecraft-style theme: pixel sky with blocky clouds, a grass and dirt ground, and parchment panels with a green SAT logo." width="1440" height="900" loading="lazy"></div>
+        <figcaption class="cap"><b>Minecraft-style.</b> Sky, grass and dirt drawn in code with blocky pixel type. No game art used.</figcaption>
+      </figure>
+    </div>
+    <div class="notes">
+      <div>
+        <h3>Who it's for</h3>
+        <p>Teenagers preparing for the SAT, mostly on phones and shared family laptops, many of them using it alone at night.</p>
+        <div class="stack"><span>React</span><span>TypeScript</span><span>Vite</span><span>Cloudflare Workers + D1</span><span>Google sign-in</span></div>
+      </div>
+      <div>
+        <h3>Design decisions</h3>
+        <ul>
+          <li><b>No sign-up wall.</b> Everything works the moment the page opens. Signing in is optional and only adds syncing across devices.</li>
+          <li><b>Themes teens actually use.</b> Light, Dark and Minecraft-style, switched from one menu. Making the app feel like theirs keeps students coming back.</li>
+          <li><b>A grid-in keypad for phones.</b> A phone's number pad has no fraction bar, and on iOS no minus sign, so answers get their own keypad that follows the real answer box rules.</li>
+          <li><b>Motivation built in.</b> Streaks, a leaderboard with nicknames only, an SAT-date countdown, and a "weakest topics" list that sends students straight to the practice they need.</li>
+          <li><b>Full timed practice tests</b> with a break screen, mark-for-review and resume-where-you-left-off, scored 400–1600 like the real test.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BloodPk -->
+  <section class="project" id="bloodpk">
+    <div class="project-head">
+      <div>
+        <p class="label">Web platform · live</p>
+        <h2>BloodPk</h2>
+        <p class="sub">Connects people who need blood with verified donors in their city, and keeps an honest record of every donation.</p>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://www.bloodpk.com/" target="_blank" rel="noopener">Open bloodpk.com ↗</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>bloodpk.com</span></div>
+      <img src="img/bloodpk-home.jpg" alt="BloodPk home page: headline 'Find Blood. Save Lives.' with Find a Donor and Become a Donor buttons, then platform statistics cards." width="1440" height="900" loading="lazy">
+    </figure>
+    <div class="notes">
+      <div>
+        <h3>Who it's for</h3>
+        <p>Families in an emergency who are stressed and in a hurry, and donors who want to help without being spammed.</p>
+        <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL / Supabase</span><span>Vercel</span></div>
+      </div>
+      <div>
+        <h3>Design decisions</h3>
+        <ul>
+          <li><b>Two clear paths on the first screen.</b> "Find a Donor" or "Become a Donor". Someone in a panic should never have to read a paragraph to know where to tap.</li>
+          <li><b>Trust you can see.</b> The leaderboard counts only donations an admin has verified, and the page says so in plain words. Donors' surnames are shortened to an initial.</li>
+          <li><b>Calm and clinical, not alarming.</b> One red, plenty of white space and readable type, plus a plain-language medical disclaimer instead of fine print.</li>
+          <li><b>Full flow behind it:</b> sign-up with verification, blood requests, donor dashboards, hospital and blood bank directories, and an admin panel for moderation.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>bloodpk.com/leaderboard</span></div>
+      <img src="img/bloodpk-leaderboard.jpg" alt="BloodPk Top Donors leaderboard: a table of donors with rank, blood type badge, city, volume donated and number of donations, with a note that only verified donations count." width="1440" height="900" loading="lazy">
+    </figure>
+  </section>
+
+  <!-- 3. Team Water -->
+  <section class="project" id="water">
+    <div class="project-head">
+      <div>
+        <p class="label">Mobile-first web app · hackathon build for a Faisalabad NGO</p>
+        <h2>Team Water</h2>
+        <p class="sub">Helps people in Faisalabad find the nearest working water filtration plant, check its quality, and get directions, in English or Urdu.</p>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://team-water.vercel.app/" target="_blank" rel="noopener">Open the app ↗</a>
+        <a class="btn" href="https://github.com/dev-flowstate/TeamWater" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>team-water.vercel.app</span></div>
+      <img src="img/water-home.jpg" alt="Team Water home page: large serif headline 'Find a water filtration plant near you', a handwritten tagline 'clean water, close to home', a search box that accepts English, Urdu or Roman Urdu, and an illustration of a heron beside a water droplet." width="1440" height="900" loading="lazy">
+    </figure>
+    <figure style="margin:0">
+      <div class="shot"><img src="img/water-map.jpg" alt="Map of Faisalabad with numbered plant pins and a route line, beside a plant card showing 'Plant 1 of 50', a verified-site badge, water quality, 600 m travel distance and a Get directions button." width="1600" height="1000" loading="lazy"></div>
+      <figcaption class="cap"><b>Results.</b> Nearest plants are numbered on the map with a route line. The card shows distance, travel time, a verified badge and why it's recommended.</figcaption>
+    </figure>
+
+    <div class="subhead">
+      <h3>The whole app in Urdu <span class="ur" lang="ur">اردو میں</span></h3>
+      <p>One tap on the EN / اردو switch turns every page right to left, in Nastaliq script. Most people in Faisalabad read Urdu first, so this is the main version, not an extra.</p>
+    </div>
+    <figure style="margin:0">
+      <div class="shot"><img src="img/water-ur-home.jpg" alt="Team Water home page in Urdu, laid out right to left: large Nastaliq headline, the tagline 'clean water, close to home' in blue, and the search box with Use my location and Choose on map buttons." width="1440" height="900" loading="lazy"></div>
+      <figcaption class="cap"><b>Home.</b> Search by area in Urdu, English or Roman Urdu, use your location, or pick a point on the map. The illustration and layout mirror for right-to-left reading.</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <div class="shot"><img src="img/water-ur-map.jpg" alt="Urdu results page: the plant card on the left with Next and Previous arrows reversed for right-to-left, a verified badge, water quality, distance in metres and a 'why it's recommended' box, beside the map with numbered pins." width="1600" height="1000" loading="lazy"></div>
+      <figcaption class="cap"><b>Map and plant card.</b> Arrows, badges and numbers all flip for right-to-left, and distances read naturally in Urdu ("600 میٹر").</figcaption>
+    </figure>
+    <div class="duo">
+      <figure>
+        <div class="shot"><img src="img/water-ur-report.jpg" alt="Report a problem page in Urdu: eight large tiles with icons for problems such as plant closed, no water, broken equipment, unusual colour or taste, dirty surroundings and unexpected charges." width="1100" height="1084" loading="lazy"></div>
+        <figcaption class="cap"><b>Report a problem.</b> Big picture tiles instead of a form: closed, no water, broken, bad taste, dirty, overcharged. The page promises a real person reads every report.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="img/water-ur-status.jpg" alt="Check your report page in Urdu: enter a reference number and the last four digits of your phone, plus options to request a correction, appeal a decision or delete your data." width="1440" height="900" loading="lazy"></div>
+        <figcaption class="cap"><b>Track a report.</b> Reference number plus the last 4 digits of your phone, so your full number is never shown. Corrections, appeals and data deletion live here too.</figcaption>
+      </figure>
+    </div>
+    <div class="phones">
+      <figure>
+        <div class="shot"><img src="img/water-ur-phone-home.jpg" alt="Team Water home page in Urdu on a phone screen." width="560" height="1212" loading="lazy"></div>
+        <figcaption class="cap"><b>On a phone.</b> Built for small Android screens first.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="img/water-ur-phone-card.jpg" alt="A plant card in Urdu on a phone: plant name, water quality, 600 metres, verified operating status, why it's recommended and a directions button." width="560" height="1212" loading="lazy"></div>
+        <figcaption class="cap"><b>Plant card.</b> One plant at a time, with directions a thumb away.</figcaption>
+      </figure>
+    </div>
+    <div class="notes">
+      <div>
+        <h3>Who it's for</h3>
+        <p>Residents of Faisalabad, many reading Urdu first, on low-cost Android phones with patchy data. Plus the NGO staff who keep the plant data up to date.</p>
+        <div class="stack"><span>Node.js</span><span>SQLite</span><span>OpenStreetMap</span><span>Vercel / Render</span></div>
+      </div>
+      <div>
+        <h3>Design decisions</h3>
+        <ul>
+          <li><b>Search the way people talk.</b> Type an area in English, Urdu or Roman Urdu ("gulberg", "مدینہ ٹاؤن"), tap "Use my location", or pick a point on the map.</li>
+          <li><b>One plant at a time.</b> Instead of a long list, a card with Previous / Next ("Plant 1 of 50") and a short "Why it's recommended" in plain words.</li>
+          <li><b>Honest data.</b> Lab test results are kept apart from community ratings, verified sites get a badge, and demo values are labelled as demo. The location note says the location is never stored.</li>
+          <li><b>Full Urdu, right to left,</b> with a proper Nastaliq font, not a machine-flipped English layout.</li>
+          <li><b>Admin side for the NGO:</b> spreadsheet import with preview and error reports, report moderation, and an audit log.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Clip Studio -->
+  <section class="project" id="clips">
+    <div class="project-head">
+      <div>
+        <p class="label">Desktop app · Windows</p>
+        <h2>Clip Studio</h2>
+        <p class="sub">Paste a YouTube link, get back vertical Shorts with captions. It finds the moments viewers rewatch most, crops to the speaker and burns in word-by-word captions.</p>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/dev-flowstate/Youtube-video-link-to-shorts." target="_blank" rel="noopener">See it on GitHub ↗</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>Clip Studio</span></div>
+      <img src="img/studio.jpg" alt="Clip Studio window: bold black-and-yellow interface with a Source box for YouTube links, Style options (Podcast, Streamer, Gameplay), finishing options, a row of caption style previews, and a Log panel." width="1196" height="799" loading="lazy">
+    </figure>
+    <div class="reels" aria-label="Three Shorts made by Clip Studio">
+      <figure class="shot"><img src="img/short-1.jpg" alt="A vertical Short with bold white and yellow caption 'for himself'." width="420" height="746" loading="lazy"></figure>
+      <figure class="shot"><img src="img/short-2.jpg" alt="A vertical podcast Short with caption 'the drive to'." width="420" height="746" loading="lazy"></figure>
+      <figure class="shot"><img src="img/short-3.jpg" alt="A vertical interview Short with caption 'at an early'." width="420" height="746" loading="lazy"></figure>
+    </div>
+    <p class="cap" style="font-size:14px;color:var(--muted)">Real output: three Shorts cut and captioned from one long episode, with no manual editing.</p>
+    <div class="notes">
+      <div>
+        <h3>Who it's for</h3>
+        <p>Creators and clippers who want Shorts from long podcasts and streams without learning video editing software.</p>
+        <div class="stack"><span>Python</span><span>Tkinter</span><span>FFmpeg</span><span>Whisper</span><span>Face tracking</span></div>
+      </div>
+      <div>
+        <h3>Design decisions</h3>
+        <ul>
+          <li><b>Ask every question up front.</b> The tools underneath normally stop halfway to ask things. The window collects all the answers first, so a long run never sits waiting for you.</li>
+          <li><b>Show, don't describe.</b> Caption styles are picked from live previews ("see the style") instead of a dropdown of names.</li>
+          <li><b>Choices in human words.</b> "Podcast: crop to the speaker", "Gameplay: whole frame, nothing cut". No settings jargon.</li>
+          <li><b>A log that reads like a story,</b> colour-coded by progress, done and failed, so you know what happened without opening a terminal.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="fit">
+    <p class="label">For YouthPay</p>
+    <h2>What carries over to a teen money app</h2>
+    <div class="fit-grid">
+      <div><b>Designing for teens</b><p>One for All SAT is used by teenagers every day. I know what makes them come back (streaks, themes, leaderboards) and what makes them leave (sign-up walls, clutter).</p></div>
+      <div><b>Trust on every screen</b><p>BloodPk and Team Water deal with health and safety. Both show where data comes from, what is verified, and what is not. A money app for teens and their parents needs the same.</p></div>
+      <div><b>Built for Pakistan</b><p>English and Urdu right to left, Roman Urdu search, cheap Android phones and slow data. These are my everyday design constraints, not edge cases.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Muhammad Salar Khan</span>
+    <span><a href="https://github.com/dev-flowstate" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.instagram.com/salars_catalogue/" target="_blank" rel="noopener">Instagram @salars_catalogue</a></span>
+  </footer>
+</div>
+</body>
+</html>
