@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { more, projects } from './projects'
-import { calm, jump, measure, scrollFor, travel } from './trip'
+import { asked, calm, jump, measure, scrollFor, travel } from './trip'
 import { Story } from './ui/Story'
 import { Wheel } from './ui/Wheel'
 import type { World } from './world'
@@ -188,9 +188,23 @@ export function App() {
               </span>
             </h1>
             <p>I design the screens and write the code, so what I draw is what ships.</p>
-            <a className="start" href="#work" onClick={go('work')} aria-label="Start: see my projects">
-              Start
-            </a>
+            <div className="begin">
+              <a className="start" href="#work" onClick={go('work')} aria-label="Start: see my projects">
+                Start
+              </a>
+              {asked && draws && (
+                <button
+                  className="pill motion"
+                  data-calm={calm}
+                  onClick={() => {
+                    localStorage.setItem('motion', calm ? 'on' : 'off')
+                    location.reload()
+                  }}
+                >
+                  {calm ? 'Play the animation' : 'Stop the animation'}
+                </button>
+              )}
+            </div>
           </div>
         </section>
 

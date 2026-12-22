@@ -12,8 +12,10 @@ export const FIRST = 11 // where project 1 stands. The big letters stand at 0.
 export const ABOUT = FIRST + GAP * (N - 1) + 17
 export const MAIL = ABOUT + 17
 
-/** For people who turned motion off: a still picture of the meadow, and the projects in a plain grid. */
-export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+/** This visitor's device asks websites to hold still. */
+export const asked = matchMedia('(prefers-reduced-motion: reduce)').matches
+/** For them: a still picture of the meadow and the projects in a plain grid, until they press Play. Set in index.html. */
+export const calm = document.documentElement.classList.contains('calm')
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t
