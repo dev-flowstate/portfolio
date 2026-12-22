@@ -29,7 +29,8 @@ export function createWorld(canvas: HTMLCanvasElement, night: boolean, onReady: 
   const scene = new Scene()
   const camera = new PerspectiveCamera(32, 1, 0.5, 420)
 
-  const sky = createSky()
+  // A still picture is drawn once, so it is drawn again when the clouds have loaded.
+  const sky = createSky(() => calm && still())
   const meadow = createMeadow(small ? 0.55 : 1, 11, FIRST + GAP * projects.findIndex((p) => p.id === 'fog'), GAP)
   const word = createLetters()
   const marks = createLandmarks(sky.map)
@@ -84,6 +85,12 @@ export function createWorld(canvas: HTMLCanvasElement, night: boolean, onReady: 
   let first = true
   let took = 0
   let seen = 0
+  let last = 0
+  // How many milliseconds the graphics chip spends on one picture, where the browser can tell. Phones report it badly.
+  const gl = renderer.getContext() as WebGL2RenderingContext
+  const clock = matchMedia('(pointer: fine)').matches ? gl.getExtension('EXT_disjoint_timer_query_webgl2') : null
+  let query: WebGLQuery | null = null
+  let cost = Infinity
   let raises = 0
   const born = performance.now() / 1000
   const hit = new Vector3()
@@ -245,7 +252,15 @@ export function createWorld(canvas: HTMLCanvasElement, night: boolean, onReady: 
 
     marks.update({ dt, now, place, camera, night: nightK, day: dayK, wind: gustAt(now) })
 
+    const timed = clock && !query
+    if (timed) gl.beginQuery(clock.TIME_ELAPSED_EXT, (query = gl.createQuery()))
     renderer.render(scene, camera)
+    if (timed) gl.endQuery(clock.TIME_ELAPSED_EXT)
+    else if (query && gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE)) {
+      cost = gl.getQueryParameter(query, gl.QUERY_RESULT) / 1e6 || Infinity
+      gl.deleteQuery(query)
+      query = null
+    }
 
     if (first) {
       first = false
@@ -253,12 +268,19 @@ export function createWorld(canvas: HTMLCanvasElement, night: boolean, onReady: 
     }
 
     // When this device cannot keep up: a little less sharp, then less grass, then less sharp again.
-    // Sharpness comes back when there is room for it.
-    took += dt
-    if (++seen === 75) {
+    // Sharpness comes back when there is room for it. If the chip is idle most of the time, something else is
+    // slowing the page down, and a worse picture would not help.
+    const gap = now - last
+    last = now
+    if (gap > 1) seen = took = 0 // back from another tab
+    else {
+      seen++
+      took += gap
+    }
+    if (seen === 75 || took > 1.5) {
       const fps = seen / took
       const most = Math.min(devicePixelRatio || 1, 2)
-      if (now - born > 4.5 && fps < 42) {
+      if (now - born > 4.5 && fps < 42 && cost * fps > 600) {
         if (ratio > 1) ratio = Math.max(1, ratio * clamp(fps / 54, 0.6, 0.84))
         else if (LUSH.value > 0.5) LUSH.value -= 0.25
         else ratio = Math.max(0.75, ratio * 0.84)

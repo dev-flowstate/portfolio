@@ -18,9 +18,10 @@ const route = () => {
   return projects.some((p) => p.id === id) ? id : null
 }
 
+/** Is there a working graphics chip? Without one the scene would be a slideshow, so those visitors get the plain grid. */
 const canDraw = () => {
   try {
-    return !!document.createElement('canvas').getContext('webgl2')
+    return !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
   } catch {
     return false
   }

@@ -370,4 +370,6 @@ figcaption, .note { margin-top: 12px; color: var(--soft); }
 .grid .label { translate: 0 0; }
 .grid .card .film { clip-path: inset(0 0 104px 0 round 21px); }
 .plain .rest { display: block; }
+.plain #stage { background: url('/home.webp') center / cover; }
+.plain[data-theme='dark'] #stage { background-image: url('/home-night.webp'); }
 .calm, .calm *, .calm *::before, .calm *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }

@@ -4,7 +4,7 @@ import {
 } from 'three'
 import { dice, material } from './base'
 
-export function createSky() {
+export function createSky(onClouds: () => void) {
   const group = new Group()
 
   // ------------------------------------------------------------ gradient, sun, moon, stars
@@ -89,7 +89,7 @@ export function createSky() {
   cg.setAttribute('aSpot', new InstancedBufferAttribute(spot, 4))
   cg.setAttribute('aCell', new InstancedBufferAttribute(cell, 4))
   cg.instanceCount = list.length
-  const map = new TextureLoader().load(import.meta.env.BASE_URL + 'clouds.webp')
+  const map = new TextureLoader().load(import.meta.env.BASE_URL + 'clouds.webp', onClouds)
   map.minFilter = LinearMipmapLinearFilter
   map.magFilter = LinearFilter
   const cloud = {
