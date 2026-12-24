@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
-import { flushSync } from 'react-dom'
 import { more, projects } from './projects'
-import { asked, calm, jump, measure, scrollFor, travel } from './trip'
+import { asked, calm, measure, onFrame, scrollFor, smooth, travel, trip } from './trip'
+import { Index } from './ui/Index'
 import { Story } from './ui/Story'
 import { Wheel } from './ui/Wheel'
 import type { World } from './world'
@@ -31,7 +31,7 @@ const top = (id: string) => document.getElementById(id)!.offsetTop
 const go = (id: string) => (e: MouseEvent) => {
   e.preventDefault()
   if (id === 'home') travel(0)
-  else if (id === 'work' && !root.classList.contains('flat')) travel(scrollFor(0))
+  else if (id === 'work') travel(root.classList.contains('flat') ? top('index') : scrollFor(0))
   else travel(top(id))
 }
 
@@ -39,6 +39,7 @@ export function App() {
   const [dark, setDark] = useState(root.dataset.theme === 'dark')
   const [story, setStory] = useState(route)
   const [draws, setDraws] = useState(canDraw)
+  const [part, setPart] = useState(0) // how much of the 3D world is here
   const [ready, setReady] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null)
   const world = useRef<World>(null)
@@ -51,9 +52,13 @@ export function App() {
     if (!draws) return
     let gone = false
     import('./world')
-      .then(({ createWorld }) => {
-        if (gone || !canvas.current) return
-        world.current = createWorld(canvas.current, root.dataset.theme === 'dark', () => setReady(true))
+      .then(({ createWorld }) => (gone || !canvas.current ? null : createWorld(canvas.current, root.dataset.theme === 'dark', setPart, () => setReady(true))))
+      .then((w) => {
+        if (gone) w?.dispose()
+        else if (w) {
+          world.current = w
+          w.setNight(root.dataset.theme === 'dark')
+        }
       })
       .catch((e) => {
         console.error(e)
@@ -88,44 +93,28 @@ export function App() {
   }
 
   // ---------------------------------------------------------------- opening and closing a story
-  const current = useRef(story)
-  const line = useCallback(
-    (id: string) => {
-      // The wheel waits behind the story with the right project on top.
-      if (!flat) jump(scrollFor(projects.findIndex((p) => p.id === id)))
+  // The wheel turns until the right project is on top. A story opened from the gallery leads back to the gallery.
+  const from = useRef(-1)
+  const show = useCallback(
+    (id: string | null) => {
+      setStory(id)
+      if (flat) return
+      if (id) scrollTo({ top: scrollFor(projects.findIndex((p) => p.id === id)), behavior: 'instant' })
+      else if (from.current >= 0) travel(from.current)
     },
     [flat],
   )
   useEffect(() => {
     measure()
-    if (current.current) line(current.current)
-  }, [line])
-  const show = useCallback(
-    (id: string | null) => {
-      const before = current.current
-      if (id === before) return
-      current.current = id
-      const pic = document.querySelector<HTMLElement>(`[data-card="${id ?? before}"] .film`)
-      const swap = () => {
-        flushSync(() => setStory(id))
-        if (id) line(id)
-      }
-      if (calm || !document.startViewTransition || !pic) return swap()
-      if (id && !before) pic.style.viewTransitionName = 'pic'
-      const t = document.startViewTransition(() => {
-        pic.style.viewTransitionName = id ? '' : 'pic'
-        swap()
-      })
-      t.finished.finally(() => (pic.style.viewTransitionName = ''))
-    },
-    [line],
-  )
+    if (route()) show(route())
+  }, [show])
   const pushed = useRef(false)
   const open = (id: string) => {
     if (story) history.replaceState(null, '', '#/' + id)
     else {
       history.pushState(null, '', '#/' + id)
       pushed.current = true
+      from.current = trip.veil > 0.5 ? scrollY : -1
     }
     show(id)
   }
@@ -145,6 +134,19 @@ export function App() {
     return () => removeEventListener('popstate', on)
   }, [show])
 
+  // ---------------------------------------------------------------- the words around the scene
+  // The bio fades and sinks as soon as the trip begins, the small labels drift off after it.
+  const opening = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (flat) return
+    return onFrame(() => {
+      const s = opening.current!.style
+      s.setProperty('--go', smooth(0, 0.13, trip.into).toFixed(3))
+      s.visibility = trip.into < 0.2 ? 'visible' : 'hidden'
+      root.dataset.over = trip.veil > 0.5 && trip.y < document.getElementById('about')!.offsetTop - 30 ? 'paper' : trip.open === 1 ? 'words' : 'lake'
+    })
+  }, [flat])
+
   const project = projects.find((p) => p.id === story)
 
   return (
@@ -154,8 +156,8 @@ export function App() {
       </div>
 
       <nav aria-label="Main">
-        <a className="me" href="#home" onClick={go('home')}>
-          Salar
+        <a href="#home" onClick={go('home')}>
+          Home
         </a>
         <a href="#work" onClick={go('work')}>
           Work
@@ -164,7 +166,7 @@ export function App() {
           About
         </a>
         <a href="#mail" onClick={go('mail')}>
-          Mail
+          Contact
         </a>
         <button className="sky" role="switch" aria-checked={dark} aria-label="Dark mode" onClick={flip}>
           <span className="orb" />
@@ -173,46 +175,50 @@ export function App() {
 
       <main>
         <section id="home">
-          <div className="opening">
+          <div className="opening" ref={opening}>
             <h1 aria-label="Muhammad Salar Khan’s Portfolio Website">
-              {['Muhammad', 'Salar', 'Khan’s'].map((word, w) => (
+              {['Muhammad', 'Salar', 'Khan’s'].map((word) => (
                 <span className="word" key={word} aria-hidden="true">
-                  {[...word].map((ch, i) => (
-                    <span key={i} style={{ animationDelay: `${0.15 + w * 0.12 + i * 0.045}s` }}>
-                      {ch}
-                    </span>
-                  ))}
+                  {word}
                 </span>
               ))}
               <span className="rest" aria-hidden="true">
                 Portfolio Website
               </span>
             </h1>
-            <p>I design the screens and write the code, so what I draw is what ships.</p>
-            <div className="begin">
-              <a className="start" href="#work" onClick={go('work')} aria-label="Start: see my projects">
-                Start
-              </a>
-              {asked && draws && (
-                <button
-                  className="pill motion"
-                  data-calm={calm}
-                  onClick={() => {
-                    localStorage.setItem('motion', calm ? 'on' : 'off')
-                    location.reload()
-                  }}
-                >
-                  {calm ? 'Play the animation' : 'Stop the animation'}
-                </button>
-              )}
+            <div className="bio">
+              <p className="tiny">
+                Product designer and builder
+                <br />
+                Based in Pakistan
+              </p>
+              <p>I design the screens and write the code, so what I draw is what ships.</p>
             </div>
+            <p className="tiny fact-tag">200+ students use One for All SAT</p>
+            {draws && !calm && <p className="filling">Filling the letters with air, {Math.round(part * 100)}%</p>}
+            <Start afloat={draws && !calm} />
+            {asked && draws && (
+              <button
+                className="pill motion"
+                onClick={() => {
+                  localStorage.setItem('motion', calm ? 'on' : 'off')
+                  location.reload()
+                }}
+              >
+                {calm ? 'Play the animation' : 'Stop the animation'}
+              </button>
+            )}
           </div>
         </section>
 
-        <section id="work" aria-labelledby="work-title">
-          <h2 id="work-title">My projects</h2>
-          <Wheel flat={flat} open={open} />
-        </section>
+        {!flat && (
+          <section id="work" aria-labelledby="work-title">
+            <h2 id="work-title">My projects on the wheel</h2>
+            <Wheel open={open} />
+          </section>
+        )}
+
+        <Index flat={flat} open={open} mail={go('mail')} />
 
         <section id="about" aria-labelledby="about-title">
           <div className="sheet">
@@ -261,8 +267,30 @@ export function App() {
         </section>
       </main>
 
-      {project && <Story key={project.id} p={project} close={close} open={open} />}
+      {project && <Story p={project} flat={flat} close={close} open={open} />}
     </>
+  )
+}
+
+/** The word on the inflatable badge. Follows it as it bobs. */
+function Start({ afloat }: { afloat: boolean }) {
+  const link = useRef<HTMLAnchorElement>(null)
+  useEffect(() => {
+    const { start } = trip
+    const put = () => {
+      const s = link.current!.style
+      s.visibility = trip.into < 0.45 && start.k < 5 ? 'visible' : 'hidden'
+      s.width = start.w + 'px'
+      s.fontSize = start.w * 0.165 + 'px'
+      s.transform = `translate(${start.x.toFixed(2)}px, ${start.y.toFixed(2)}px) translate(-50%, -50%) rotate(${start.turn.toFixed(4)}rad) scale(${start.k.toFixed(3)})`
+    }
+    if (afloat) return onFrame(put)
+  }, [afloat])
+  const over = (v: boolean) => () => void (trip.start.over = v)
+  return (
+    <a ref={link} className="start" data-afloat={afloat} href="#work" onClick={go('work')} onPointerEnter={over(true)} onPointerLeave={over(false)} onFocus={over(true)} onBlur={over(false)} aria-label="Start: see my projects">
+      Start
+    </a>
   )
 }
 

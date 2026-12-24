@@ -16,10 +16,8 @@ export type Project = {
   /** Card frame, and the text on it. */
   frame: string
   ink: string
-  /** This project's stretch of the planet: sky (top, bottom), grass (root, tip) and flowers. */
+  /** Its name in two halves, set huge in the sky on both sides of its card. */
   sky: [string, string]
-  grass: [string, string]
-  flowers: [string, string, string]
 }
 
 const wide = { w: 3840, h: 2400 }
@@ -54,9 +52,7 @@ export const projects: Project[] = [
     ],
     frame: '#12506B',
     ink: '#FFF6E0',
-    sky: ['#1E9FEA', '#D2FAF0'],
-    grass: ['#14707C', '#7ADFC4'],
-    flowers: ['#FFD23F', '#FFFFFF', '#FF8257'],
+    sky: ['ONE FOR', 'ALL SAT'],
   },
   {
     id: 'eyeside',
@@ -87,9 +83,7 @@ export const projects: Project[] = [
     ],
     frame: '#0C0C0C',
     ink: '#FFE04D',
-    sky: ['#FFC400', '#FFF3B0'],
-    grass: ['#A85E00', '#FFD640'],
-    flowers: ['#FFFFFF', '#FF8A00', '#FFF3B0'],
+    sky: ['EYE', 'SIDE'],
   },
   {
     id: 'bloodpk',
@@ -115,9 +109,7 @@ export const projects: Project[] = [
     ],
     frame: '#D3122E',
     ink: '#FFFFFF',
-    sky: ['#FF6B6B', '#FFE6DE'],
-    grass: ['#8A1730', '#FF8A80'],
-    flowers: ['#FFFFFF', '#FFD0D4', '#FF3B4E'],
+    sky: ['BLOOD', 'PK'],
   },
   {
     id: 'fog',
@@ -146,9 +138,7 @@ export const projects: Project[] = [
     ],
     frame: '#C9FF2E',
     ink: '#10131A',
-    sky: ['#AEBCD0', '#F3F4F2'],
-    grass: ['#54657A', '#C9D6DA'],
-    flowers: ['#D0FF3D', '#FFFFFF', '#2F45FF'],
+    sky: ['FOG', 'VISION'],
   },
   {
     id: 'water',
@@ -178,9 +168,7 @@ export const projects: Project[] = [
     ],
     frame: '#1F44D6',
     ink: '#FFFFFF',
-    sky: ['#12AFCB', '#DDF9EC'],
-    grass: ['#0B6E6E', '#86E3B4'],
-    flowers: ['#2D5BFF', '#FFFFFF', '#FFC857'],
+    sky: ['TEAM', 'WATER'],
   },
   {
     id: 'lahore',
@@ -205,9 +193,7 @@ export const projects: Project[] = [
     ],
     frame: '#F23D86',
     ink: '#FFF4CF',
-    sky: ['#FF6E4E', '#FFE29A'],
-    grass: ['#C7420F', '#FFC23A'],
-    flowers: ['#FF5D8F', '#FFC300', '#E63946'],
+    sky: ['LAHORE', 'KI SAIR'],
   },
   {
     id: 'pos',
@@ -234,9 +220,7 @@ export const projects: Project[] = [
     ],
     frame: '#55702A',
     ink: '#FBF6DF',
-    sky: ['#9FD63A', '#FFF9D2'],
-    grass: ['#2F7F2E', '#BCE84C'],
-    flowers: ['#A98BFF', '#FFB3CF', '#FFFFFF'],
+    sky: ['PERFUME', 'SHOP'],
   },
   {
     id: 'fazaia',
@@ -263,9 +247,7 @@ export const projects: Project[] = [
     ],
     frame: '#FFCB3D',
     ink: '#1C1A14',
-    sky: ['#7F9BFF', '#FFE6F1'],
-    grass: ['#6148BE', '#CFBAFF'],
-    flowers: ['#F9A8D8', '#FFD866', '#8FB0FF'],
+    sky: ['FAZAIA', 'LMS'],
   },
   {
     id: 'easify',
@@ -291,9 +273,7 @@ export const projects: Project[] = [
     ],
     frame: '#0B7F5C',
     ink: '#EFFFF4',
-    sky: ['#2BC08B', '#EFFCEB'],
-    grass: ['#0F5C46', '#6EEBAA'],
-    flowers: ['#FFFFFF', '#FFE66D', '#B8F2E6'],
+    sky: ['EASI', 'FY'],
   },
   {
     id: 'clips',
@@ -320,9 +300,7 @@ export const projects: Project[] = [
     ],
     frame: '#12C6D6',
     ink: '#0B1416',
-    sky: ['#FF3DAE', '#FFDB57'],
-    grass: ['#138FA6', '#5CF0EE'],
-    flowers: ['#FFDD00', '#FF2BD6', '#FFFFFF'],
+    sky: ['CLIP', 'STUDIO'],
   },
 ]
 
